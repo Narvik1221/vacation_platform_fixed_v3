@@ -1,0 +1,44 @@
+const mysql = require('mysql2/promise');
+const bcrypt = require('bcryptjs');
+
+async function createAdmin() {
+  console.log('Подключение к базе данных...');
+  
+  const connection = await mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    password: '',
+    database: 'event_platform'
+  });
+  
+  try {
+    const [existing] = await connection.execute('SELECT id, email, role FROM users WHERE email = ?', ['admin@mail.ru']);
+    
+    if (existing.length > 0) {
+      console.log('Пользователь уже существует:', existing[0]);
+      if (existing[0].role !== 'admin') {
+        await connection.execute('UPDATE users SET role = ? WHERE email = ?', ['admin', 'admin@mail.ru']);
+        console.log('Роль обновлена на admin');
+      } else {
+        console.log('Роль уже admin');
+      }
+    } else {
+      const hashedPassword = await bcrypt.hash('admin123', 10);
+      await connection.execute(
+        'INSERT INTO users (email, first_name, last_name, password_hash, role, phone) VALUES (?, ?, ?, ?, ?, ?)',
+        ['admin@mail.ru', 'Админ', 'Системы', hashedPassword, 'admin', '+7 999 999 99-99']
+      );
+      console.log('Админ создан');
+    }
+    
+    const [result] = await connection.execute('SELECT id, email, role FROM users WHERE email = ?', ['admin@mail.ru']);
+    console.log('Результат:', result);
+    
+  } catch (error) {
+    console.error('Ошибка:', error.message);
+  } finally {
+    await connection.end();
+  }
+}
+
+createAdmin();

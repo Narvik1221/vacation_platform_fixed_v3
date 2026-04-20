@@ -1,0 +1,10 @@
+[dotenv@17.3.1] injecting env (7) from .env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  override existing env vars with { override: true }
+
+🚀 Сервер запущен: http://localhost:3000
+
+🔑 ДАННЫЕ ДЛЯ ВХОДА АДМИНИСТРАТОРА:
+📧 Email: admin@mail.ru
+🔒 Пароль: admin123
+
+✅ БАЗА ДАННЫХ: Успешно подключено к MySQL (event_platform)

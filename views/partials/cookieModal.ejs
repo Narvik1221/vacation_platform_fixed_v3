@@ -1,0 +1,54 @@
+<div id="cookie-banner" style="position: fixed; bottom: 30px; left: 30px; right: 30px; background: #fff; padding: 24px; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); z-index: 10001; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+    <div style="display: flex; align-items: center; gap: 24px; flex: 1;">
+        <div class="cookie-visual" style="flex-shrink: 0;">
+            <svg class="cookie-svg" width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="#E0DFFF"/>
+                <circle cx="50" cy="50" r="35" fill="#635BFF" opacity="0.2"/>
+                <circle cx="35" cy="35" r="5" fill="#635BFF"/>
+                <circle cx="65" cy="40" r="4" fill="#635BFF"/>
+                <circle cx="45" cy="65" r="6" fill="#635BFF"/>
+                <circle cx="70" cy="65" r="3" fill="#635BFF"/>
+            </svg>
+        </div>
+        <div class="cookie-text" style="flex: 1;">
+            <h4 style="margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #1e293b;">Мы используем Cookie</h4>
+            <p style="margin: 0; font-size: 14px; color: #64748b; line-height: 1.5;">Продолжая использовать наш сайт, вы соглашаетесь на обработку персональных данных и использование файлов cookie.</p>
+        </div>
+    </div>
+    <div class="cookie-actions">
+        <button id="accept-cookies-fast" style="padding: 10px 24px; background: #635bff; color: #fff; border: none; border-radius: 100px; font-weight: 700; cursor: pointer; transition: 0.3s;">Принять всё</button>
+    </div>
+</div>
+
+<script>
+    console.log('Cookie скрипт загружен');
+    
+    var banner = document.getElementById('cookie-banner');
+    console.log('Баннер cookie найден');
+    
+    var saved = localStorage.getItem('cookie_consent');
+    console.log('Сохраненное согласие:', saved);
+    
+    if (saved === 'true') {
+        if (banner) {
+            banner.style.display = 'none';
+            console.log('Баннер cookie скрыт (согласие уже есть)');
+        }
+    } else {
+        if (banner) {
+            banner.style.display = 'flex';
+            console.log('Баннер cookie показан');
+        }
+    }
+    
+    var btn = document.getElementById('accept-cookies-fast');
+    if (btn) {
+        btn.onclick = function() {
+            localStorage.setItem('cookie_consent', 'true');
+            if (banner) {
+                banner.style.display = 'none';
+            }
+            console.log('Согласие на cookie получено, баннер скрыт');
+        };
+    }
+</script>
